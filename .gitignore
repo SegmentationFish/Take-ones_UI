@@ -13,3 +13,6 @@ desktop.ini
 
 # Dependencies (none currently)
 node_modules/
+
+# Agent workspace memory (local only)
+.workbuddy/

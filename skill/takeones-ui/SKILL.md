@@ -35,6 +35,7 @@ Run it every time you build, restyle, or review an interface. The outcome must l
 | Color, type, or token work only | `scripts/palette.mjs` + `references/color-and-type.md`; update `DESIGN.md`. |
 | One component | Seven-line brief + component spec; skip full `DESIGN.md`. |
 | Make it look high-tech or more expressive | Set an impact level; read `references/high-tech-expression.md`; keep the floor. |
+| A sequence of beats that must hold together (launch, onboarding, tour) | Read `references/continuity-and-rhythm.md`; beat sheet with carries; score the boundaries. |
 | Desktop port of a web UI | Platform-fit rules + density changes; reuse the token roles. |
 
 ## 0. Locate the truth
@@ -137,6 +138,8 @@ Signature:   <the one moment this surface is remembered by, or none>
 
 **One signature moment.** At impact 2–3, plan one signature moment plus at most one supporting detail — not the same fade-up on every section. At impact 0–1, motion is feedback only; coolness lives in micro-detail: focus rings, cursor, tabular numerals, keycaps, menu transitions.
 
+**Sequence, not slides.** If the moment spans several beats, each boundary must carry something visible into the next; shot lengths vary ≥4×; one camera holds it. A sequence whose beats replace each other scores 0.00 however good each beat is. See `references/continuity-and-rhythm.md`.
+
 **High-tech without noise.** Precision, hairlines, mono metadata, one electric accent, one dark technical surface, and real UI as imagery. No neon/HUD, scanlines, particle fields, fake terminals, or effect stacks. See `references/high-tech-expression.md`.
 
 **Icons.** Never emoji or Unicode glyphs. Use one open-license SVG family — Lucide (ISC), Phosphor/Tabler/Heroicons (MIT), or Material Symbols (Apache-2.0) — or authored SVGs; self-host, record the license, use `currentColor`, one stroke width, sizes 16/20/24.
@@ -213,7 +216,7 @@ Use a real browser (browser-use MCP, Playwright, Chrome DevTools). Serve over HT
 3. **Type:** max two families; body full-ink (not `#999`); computed sizes and line-heights match tokens; headings balanced; no clipped text at any breakpoint.
 4. **Color:** run `node scripts/contrast.mjs` on the core pairs (text/canvas, muted/canvas, on-accent/accent, border/surface, focus/canvas). Fix failures. Toggle dark mode and re-screenshot.
 5. **States:** hover, active, focus-visible, disabled, loading, empty, error on every component that can have them. Tab through the whole screen; dialogs trap and restore focus.
-6. **Motion and expression:** one signature moment at the declared impact level; none on high-frequency task paths; no effect stacks or HUD/neon defaults; enable reduced motion and confirm nothing is hidden or unusable. At impact 0–1, expression is micro-detail only.
+6. **Motion and expression:** one signature moment at the declared impact level; none on high-frequency task paths; no effect stacks or HUD/neon defaults; enable reduced motion and confirm nothing is hidden or unusable. At impact 0–1, expression is micro-detail only. If the moment is a sequence, check every boundary for carry, confirm shot lengths vary ≥4×, and confirm a rest exists.
 7. **Assets and copy:** real images loaded and credited; no placeholder text, invented data, mixed languages, or emoji icons; SVG icons are one licensed family, self-hosted, with the license recorded.
 8. **Browser surfaces:** selection, caret, scrollbars, focus rings, tabular numerals — themed, not default where the design would notice.
 9. **Console:** no errors, failed requests, or layout-shift warnings.
@@ -230,6 +233,7 @@ Use a real browser (browser-use MCP, Playwright, Chrome DevTools). Serve over HT
 - [ ] All states implemented: hover, active, focus, disabled, loading, empty, error.
 - [ ] Responsive at 1440/1024/768/390 with no overflow or clipping.
 - [ ] Keyboard path complete; dialogs behave; reduced motion honored.
+- [ ] Any multi-beat sequence carries at every boundary, varies shot length ≥4×, and has a rest.
 - [ ] Real copy and assets, one language, consistent terminology and icons.
 - [ ] Browser surfaces themed; console clean.
 - [ ] Screenshot verified against the reference or the chosen preset.
@@ -242,6 +246,7 @@ Use a real browser (browser-use MCP, Playwright, Chrome DevTools). Serve over HT
 | `references/color-and-type.md` | Building palettes and type systems, light/dark mapping, contrast rules, font stacks. |
 | `references/layout-and-components.md` | Page archetypes, component specs, state matrix, responsive rules, desktop/Qt specifics. |
 | `references/motion-and-interaction.md` | Durations, easing, choreography, micro-interactions, reduced motion. |
+| `references/continuity-and-rhythm.md` | Making a sequence on a single take: carry, one camera, rhythm ≥4×, carry scoring. |
 | `references/high-tech-expression.md` | Impact ladder, high-tech cues, signature moment menu, expression audit. |
 | `references/style-directions.md` | Choosing a direction; seven presets with exact palettes and type. |
 | `references/review-checklist.md` | Auditing an existing UI; P0–P3 review format; WCAG 2.2 AA and craft-floor checks. |
@@ -250,3 +255,4 @@ Use a real browser (browser-use MCP, Playwright, Chrome DevTools). Serve over HT
 | `scripts/palette.mjs` | Generating an accent and neutral ramp from one seed color (OKLCH, gamut-clamped). |
 | `assets/DESIGN.template.md` | Starting a `DESIGN.md` for a project; tokens plus visual rules. |
 | `assets/tokens.css` | Starter token set; copy into the project and adjust hue/radius/density. |
+| `examples/motion/one-take.html` | Learning what carry looks like; open it, then read the beat sheet in the source. |
