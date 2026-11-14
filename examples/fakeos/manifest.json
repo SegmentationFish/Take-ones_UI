@@ -1,0 +1,15 @@
+{
+  "name": "Obsidian OS",
+  "version": "1.0.0",
+  "description": "A fake operating system for the browser. Precision Tech direction, impact 2, one signature moment: eleven panels that never cut.",
+  "entry": "index.html",
+  "mode": "operate",
+  "dials": { "expression": 2, "density": 3, "motion": 2 },
+  "impact": 2,
+  "signature": "A single continuous camera — opening app, Mission Control, closing app, and window minimise all run on one transform, no cuts.",
+  "assets": {
+    "icons": "authored inline SVG, 1.5px stroke, currentColor, 16/20/24",
+    "images": "CSS/SVG generated only, no external files",
+    "fonts": "system stack only, no network fetch"
+  }
+}

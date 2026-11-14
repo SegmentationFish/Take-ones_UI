@@ -79,9 +79,18 @@ takeones-ui/
 │   ├── contrast.mjs                  WCAG contrast checker with passing-variant suggestions
 │   └── palette.mjs                   accent + neutral ramps from one seed, OKLCH, gamut-clamped
 └── examples/
+    ├── atelier/                      Persuade mode — editorial studio site, Impact 2
+    ├── sable/                        Persuade mode — developer tool landing page, Impact 1
+    ├── fakeos/                       Operate mode — desktop shell, single continuous camera
+    │   ├── DESIGN.md                 a filled-in contract, as the skill asks for
+    │   ├── index.html                open directly; no build, no server, no dependencies
+    │   ├── shots/                    nine screenshots from the verification run
+    │   └── shoot.js                  the probe that produced them (headless Edge)
     └── motion/
         └── one-take.html             runnable demo of the rhythm and carry rules
 ```
+
+Each example is self-contained and opens straight from the filesystem. `atelier`, `sable` and `one-take` are single-page inspections of one decision each; `fakeos` is the full workflow — contract first, build, then a headless probe that asserts contrast, breakpoints and error console before anything is claimed.
 
 ---
 
@@ -325,12 +334,15 @@ When a reference exists, it beats every preset. Extract hue family, type genre, 
 
 ## What was verified
 
-- All 15 files were read and audited before install: two scripts (color math and terminal output only — no network, no file writes, no `eval`, no external process), eight reference docs, `SKILL.md`, two assets, one example.
+- All skill files were read and audited before install: two scripts (color math and terminal output only — no network, no file writes, no `eval`, no external process), nine reference docs, `SKILL.md`, two assets, four examples.
 - Both scripts were executed. `contrast.mjs --suggest` behaves correctly (`#777777` on `#ffffff` → 4.48:1, suggests `#747474` at 4.64:1). `palette.mjs` produces a full 11-step accent ramp plus a tinted neutral ramp in OKLCH.
+- The full protocol **was** run end to end on `examples/fakeos`, which is why it ships with a filled-in `DESIGN.md` and a probe. `shoot.js` drives headless Edge and asserts: zero page errors and zero failed requests; contrast on title, metadata and buttons in both themes (17.76 / 5.07 / 5.07 light, 13.68 / 6.9 / 6.9 dark, all passing); spotlight opens and filters; terminal parses commands; mission control opens both its class and its layer; seven windows coexist; and no horizontal overflow at 1440 / 1024 / 768 / 390. Nine screenshots in `examples/fakeos/shots/` are the output of that run.
 
 ## What was not verified
 
-- The full browser verification protocol (1440/1024/768/390 screenshots, keyboard walk, reduced-motion pass, console checks) was not run against this repository itself — it is a step the skill performs when building a UI, not an install step.
+- Browser coverage is Edge only. `backdrop-filter` and `aspect-ratio` behaviour in Safari and Firefox was not tested.
+- Drag and resize were checked by reading the handlers, not by a real pointer drag.
+- `atelier` and `sable` were opened and screenshotted after the move, but their keyboard paths and reduced-motion behaviour were not re-tested.
 - The carry scores cited from [onetake](https://github.com/feitangyuan/onetake) (rejected 0.00 / 0.40, accepted 0.75 / 0.83) come from that project's published case notes. They define carry scoring inside its own pipeline; this skill borrows the rules and reasoning, not its probe tooling.
 
 ---
