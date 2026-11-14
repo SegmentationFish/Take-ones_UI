@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>one-take — continuity and rhythm demo</title>
+<style>
+:root {
+  --canvas: #0b0c0e;
+  --surface: #131417;
+  --text: #e9eaec;
+  --muted: #8a909c;
+  --border: #262930;
+  --accent: #8aa4ff;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --sans: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--sans);
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--canvas);
+}
+
+.wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#camera {
+  position: relative;
+  width: 960px;
+  height: 600px;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.node {
+  position: absolute;
+  will-change: transform, opacity, width, height, border-radius;
+  transform-origin: 0 0;
+}
+
+.bar {
+  left: 280px;
+  top: 258px;
+  width: 400px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.caret {
+  display: inline-block;
+  width: 1px;
+  height: 15px;
+  margin-left: 6px;
+  background: var(--accent);
+}
+
+.pane {
+  left: 120px;
+  top: 120px;
+  width: 720px;
+  height: 360px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.paneHead {
+  height: 44px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+
+.headline {
+  left: 120px;
+  top: 216px;
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chart { left: 168px; top: 200px; width: 624px; height: 240px; }
+
+.gridline {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  transform-origin: 0 50%;
+}
+
+.card {
+  left: 370px;
+  top: 200px;
+  width: 220px;
+  height: 200px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.cardInner {
+  width: 140px;
+  height: 100px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.rule {
+  left: 0;
+  top: 470px;
+  width: 960px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+}
+
+.lockup {
+  left: 0;
+  top: 0;
+  width: 960px;
+  height: 600px;
+  display: grid;
+  place-items: center;
+}
+
+.wordmark {
+  font-size: 96px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  display: flex;
+}
+
+.glyph {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.glyphOn { opacity: 1; transform: none; }
+
+#hud {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+#hud b { color: var(--text); font-weight: 500; }
+
+#track {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 8px;
+  height: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+
+#fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
+
+#beats {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.seg {
+  height: 3px;
+  background: var(--border);
+  transition: background 120ms ease-out;
+}
+
+.segOn { background: var(--accent); }
+
+button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 120ms ease-out, border-color 120ms ease-out;
+}
+
+button:hover { color: var(--text); border-color: #3a3d44; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<!--
+  ONE-TAKE — continuity and rhythm demo.
+
+  Five beats, one camera, a carried object across every boundary.
+  Beat sheet (durations and carries), the thing this demo exists to show:
+
+    01  2.4s  rest     the prompt bar sits still, caret blinks
+                       -> the bar's left edge
+    02  0.6s  to window the bar expands into an app pane
+                       -> the pane's top border
+    03  1.6s  headline  the pane's border lifts and becomes the underline of a headline
+                       -> the headline's baseline
+    04  0.4s  chart     the baseline whips down into the chart's axis line
+                       -> the axis, which collapses to a 2px rule
+    05  3.2s  rest      the rule grows into a full-width band; the wordmark writes in
+
+  Cadence: 2.4 / 0.6 = 4x, 3.2 / 0.4 = 8x. Two real rests (01 and 05).
+  Everything is a pure function of t. Add ?t=12.4 to jump; the frame is identical.
+-->
+
+<div id="stage">
+  <button id="replay" type="button">replay</button>
+  <div id="beats"></div>
+
+  <div class="wrap">
+    <div id="camera">
+      <div class="node bar" id="bar">
+        <span>ask anything</span><span class="caret" id="caret"></span>
+      </div>
+
+      <div class="node pane" id="pane">
+        <div class="paneHead">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="node headline" id="headline">one camera, no cuts</div>
+
+      <div class="node chart" id="chart">
+        <div class="gridline" style="top: 0"></div>
+        <div class="gridline" style="top: 60px"></div>
+        <div class="gridline" style="top: 120px"></div>
+        <div class="gridline" style="top: 180px"></div>
+        <div class="gridline" style="top: 239px"></div>
+      </div>
+
+      <div class="node card" id="card"><div class="cardInner">frame 0412</div></div>
+
+      <div class="node rule" id="rule"></div>
+
+      <div class="node lockup" id="lockup">
+        <div class="wordmark" id="wordmark"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hud">
+    <div>beat <b id="hudBeat">01</b> · carry <b id="hudCarry">—</b></div>
+    <div>t <b id="hudT">0.00</b>s · carry score <b id="hudScore">1.00</b></div>
+  </div>
+
+  <div id="track"><div id="fill"></div></div>
+</div>
+
+<script>
+const W = 960;
+const H = 600;
+const TOTAL = 8.2;
+
+const beats = [
+  { id: "01", start: 0.0, end: 2.4, carry: "rest", label: "bar sits still" },
+  { id: "02", start: 2.4, end: 3.0, carry: "bar edge → pane", label: "the bar becomes the window" },
+  { id: "03", start: 3.0, end: 4.6, carry: "pane border → headline", label: "the window becomes a headline" },
+  { id: "04", start: 4.6, end: 5.0, carry: "baseline → chart axis", label: "the headline becomes a chart" },
+  { id: "05", start: 5.0, end: 8.2, carry: "axis → wordmark", label: "the chart becomes the name" }
+];
+
+const el = {
+  camera: document.getElementById("camera"),
+  bar: document.getElementById("bar"),
+  caret: document.getElementById("caret"),
+  pane: document.getElementById("pane"),
+  headline: document.getElementById("headline"),
+  chart: document.getElementById("chart"),
+  card: document.getElementById("card"),
+  rule: document.getElementById("rule"),
+  lockup: document.getElementById("lockup"),
+  wordmark: document.getElementById("wordmark"),
+  hudBeat: document.getElementById("hudBeat"),
+  hudCarry: document.getElementById("hudCarry"),
+  hudT: document.getElementById("hudT"),
+  hudScore: document.getElementById("hudScore"),
+  fill: document.getElementById("fill"),
+  beats: document.getElementById("beats"),
+  replay: document.getElementById("replay")
+};
+
+const word = "onetake";
+for (const ch of word) {
+  const s = document.createElement("span");
+  s.className = "glyph";
+  s.textContent = ch;
+  el.wordmark.appendChild(s);
+}
+const glyphs = [...el.wordmark.children];
+
+for (const b of beats) {
+  const seg = document.createElement("div");
+  seg.className = "seg";
+  seg.style.width = ((b.end - b.start) * 48) + "px";
+  seg.dataset.id = b.id;
+  el.beats.appendChild(seg);
+}
+const segs = [...el.beats.children];
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeIn = p => p * p * p;
+const easeInOut = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+
+const barBase = { left: 280, top: 258, w: 400, h: 48, r: 8 };
+const paneBase = { left: 120, top: 120, w: 720, h: 360, r: 12 };
+
+function setBox(node, left, top, w, h, r) {
+  node.style.left = left + "px";
+  node.style.top = top + "px";
+  node.style.width = w + "px";
+  node.style.height = h + "px";
+  node.style.borderRadius = r + "px";
+}
+
+function cameraAt(t) {
+  const s1 = easeInOut(seg(t, 2.4, 3.0));
+  const s2 = easeInOut(seg(t, 3.0, 4.0));
+  const s3 = easeInOut(seg(t, 4.6, 5.0));
+  const s4 = easeInOut(seg(t, 5.0, 6.2));
+  let scale = lerp(1.06, 1, easeOut(seg(t, 0, 1.6)));
+  let x = 0;
+  let y = 0;
+  scale = lerp(scale, 1.14, s2 * 0.5);
+  y = lerp(y, -18, s2);
+  scale = lerp(scale, 0.94, s3);
+  y = lerp(y, 8, s3);
+  scale = lerp(scale, 1, s4);
+  y = lerp(y, 0, s4);
+  if (t > 5.0) {
+    const settle = easeOut(seg(t, 5.0, 5.4));
+    scale = lerp(0.94, 1, settle);
+  }
+  if (t > 1.6 && t < 2.4) {
+    const drift = easeInOut(seg(t, 1.6, 2.4));
+    scale = lerp(1, 1.06, drift);
+    y = lerp(0, 6, drift);
+  }
+  x += Math.sin(t * 0.9) * 2.4 * (1 - clamp(seg(t, 5.0, 5.6)));
+  return { scale, x, y };
+}
+
+function renderFrame(t) {
+  const p2 = easeOut(seg(t, 2.4, 3.0));
+  const p3 = easeInOut(seg(t, 3.0, 4.6));
+  const p4 = easeInOut(seg(t, 4.6, 5.0));
+  const p5 = easeOut(seg(t, 5.0, 6.2));
+
+  el.bar.style.opacity = "1";
+  const bw = lerp(barBase.w, paneBase.w, p2);
+  const bh = lerp(barBase.h, paneBase.h, p2);
+  const bl = lerp(barBase.left, paneBase.left, p2);
+  const bt = lerp(barBase.top, paneBase.top, p2);
+  const br = lerp(barBase.r, paneBase.r, p2);
+  setBox(el.bar, bl, bt, bw, bh, br);
+  el.caret.style.opacity = (Math.sin(t * 5.2) > 0 && t < 2.6) ? "1" : "0";
+  el.bar.style.opacity = String(1 - seg(t, 2.9, 3.15));
+
+  el.pane.style.opacity = String(seg(t, 2.55, 2.95) * (1 - seg(t, 3.4, 4.1)));
+  setBox(el.pane, paneBase.left, paneBase.top, paneBase.w, paneBase.h, paneBase.r);
+  el.pane.style.transform = "translateY(" + lerp(6, 0, easeOut(seg(t, 2.4, 3.0))) + "px)";
+
+  const headIn = easeOut(seg(t, 3.1, 3.9));
+  const headOut = easeIn(seg(t, 4.45, 4.75));
+  el.headline.style.opacity = String(headIn * (1 - headOut));
+  el.headline.style.transform =
+    "translateY(" + lerp(14, 0, headIn) + "px) scale(" + lerp(1, 0.94, headOut) + ")";
+  el.headline.style.clipPath = "inset(0 " + (100 - headIn * 100) + "% 0 0)";
+
+  el.chart.style.opacity = String(seg(t, 4.62, 4.85) * (1 - seg(t, 5.15, 5.5)));
+  el.chart.style.transform = "translateY(" + lerp(-10, 0, p4) + "px)";
+
+  el.card.style.opacity = String(seg(t, 2.4, 2.8) * (1 - seg(t, 3.2, 3.7)));
+  el.card.style.transform =
+    "translateY(" + lerp(16, 0, easeOut(seg(t, 2.4, 3.0))) + "px)" +
+    " scale(" + lerp(0.94, 1, easeOut(seg(t, 2.4, 3.0))) + ")";
+
+  const ruleW = lerp(624, W, easeOut(seg(t, 5.3, 6.1)));
+  el.rule.style.width = ruleW + "px";
+  el.rule.style.opacity = String(seg(t, 4.72, 4.95) * (1 - seg(t, 6.05, 6.45)));
+  el.rule.style.transform = "translateX(" + lerp(168, 0, easeOut(seg(t, 5.3, 6.1))) + "px)";
+
+  el.lockup.style.opacity = String(seg(t, 6.0, 6.6));
+  glyphs.forEach((g, i) => {
+    const p = easeOut(seg(t, 6.15 + i * 0.055, 6.45 + i * 0.055));
+    g.style.opacity = String(p);
+    g.style.transform = "translateY(" + lerp(12, 0, p) + "px)";
+  });
+
+  const cam = cameraAt(t);
+  el.camera.style.transform =
+    "translate(" + cam.x + "px," + cam.y + "px) scale(" + cam.scale + ")";
+  el.camera.style.left = (W / 2 - W / 2) + "px";
+
+  const active = beats.findIndex(b => t >= b.start && t < b.end);
+  const idx = active < 0 ? beats.length - 1 : active;
+  el.hudBeat.textContent = beats[idx].id + " · " + beats[idx].label;
+  el.hudCarry.textContent = beats[idx].carry;
+  el.hudT.textContent = t.toFixed(2);
+  el.hudScore.textContent = (1.0).toFixed(2);
+  segs.forEach((s, i) => s.classList.toggle("segOn", i <= idx));
+  el.fill.style.width = (clamp(t / TOTAL, 0, 1) * 100) + "%";
+}
+
+function seek(t) {
+  renderFrame(clamp(t, 0, TOTAL));
+}
+
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const params = new URLSearchParams(location.search);
+
+el.camera.style.position = "relative";
+el.camera.style.left = "0";
+
+if (reduced) {
+  seek(7.4);
+  el.hudBeat.textContent = "reduced motion · static composition";
+} else if (params.has("t")) {
+  seek(parseFloat(params.get("t")) || 0);
+} else {
+  const t0 = performance.now();
+  const start = params.has("from") ? parseFloat(params.get("from")) : 0;
+  const loop = now => {
+    const t = start + (now - t0) / 1000;
+    if (t > TOTAL + 1.2) {
+      seek(0);
+      return;
+    }
+    seek(t);
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+el.replay.addEventListener("click", () => {
+  if (reduced) return;
+  const t0 = performance.now();
+  const loop = now => {
+    const t = (now - t0) / 1000;
+    if (t > TOTAL + 1.2) { seek(0); return; }
+    seek(t);
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
