@@ -9,6 +9,8 @@ Taste is a process, not a mood:
 
 **truth → mode → direction → DESIGN.md → structure → hierarchy → detail → verify.**
 
+Clarity is separate from taste. When the job is "a stranger must be able to use this without being taught" — onboarding, forms, settings, checkout, anything the user cannot be trained on — read `FOOL.md` first. That file owns usability; this one owns quality.
+
 Run it every time you build, restyle, or review an interface. The outcome must look deliberately designed: clear hierarchy, confident restraint, consistent systems, complete states.
 
 ## Operating principles
@@ -37,6 +39,7 @@ Run it every time you build, restyle, or review an interface. The outcome must l
 | Make it look high-tech or more expressive | Set an impact level; read `references/high-tech-expression.md`; keep the floor. |
 | A sequence of beats that must hold together (launch, onboarding, tour) | Read `references/continuity-and-rhythm.md`; beat sheet with carries; score the boundaries. |
 | Desktop port of a web UI | Platform-fit rules + density changes; reuse the token roles. |
+| A first-time user must be able to use it unaided (forms, checkout, settings, onboarding, any untrained audience) | Read `FOOL.md`: one job per screen, labels that name outcomes, visible state, the stranger test. Then proceed with steps 3–11. |
 
 ## 0. Locate the truth
 
@@ -242,6 +245,7 @@ Use a real browser (browser-use MCP, Playwright, Chrome DevTools). Serve over HT
 
 | File | Read when |
 |---|---|
+| `FOOL.md` | Making a screen obvious rather than merely good: the four rules, wording, state, affordance, the six stranger tests, the usability floor. |
 | `references/design-principles.md` | Layout, hierarchy, spacing, type, color, density, feedback fundamentals. |
 | `references/color-and-type.md` | Building palettes and type systems, light/dark mapping, contrast rules, font stacks. |
 | `references/layout-and-components.md` | Page archetypes, component specs, state matrix, responsive rules, desktop/Qt specifics. |

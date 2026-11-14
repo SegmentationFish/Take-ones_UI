@@ -62,6 +62,7 @@ node ~/.workbuddy/skills/takeones-ui/scripts/contrast.mjs "#777" "#fff"
 ```
 takeones-ui/
 ├── SKILL.md                          the protocol: steps 0–11, bans, definition of done
+├── FOOL.md                           usability: make a screen obvious to someone who wasn't there
 ├── README.md                         this file
 ├── assets/
 │   ├── DESIGN.template.md            the design contract; copy to project root as DESIGN.md
@@ -117,6 +118,7 @@ No explicit invocation. Say what you want:
 | Make it look more high-tech | Set impact level, read `high-tech-expression.md`, keep the usability floor |
 | Desktop port of a web UI | Platform-fit rules + density changes, reuse token roles |
 | A sequence that has to hold together | `continuity-and-rhythm.md` — carry, beat sheet, one camera |
+| A first-time user has to manage unaided | `FOOL.md` — one job per screen, outcome labels, visible state, the stranger test |
 
 ---
 
@@ -169,7 +171,26 @@ Asset rule:  own photos / brand icons / data source
 Signature:   <the one moment this surface is remembered by, or none>
 ```
 
-### 4. Hard bans
+### 4. Obvious versus good
+
+`SKILL.md` decides whether an interface is designed well. `FOOL.md` decides whether a stranger can use it — onboarding, forms, settings, checkout, anything the user cannot be trained on.
+
+The two are not the same axis. A screen can pass every taste check and still make people feel stupid, because the person who built it already knows where everything is. `FOOL.md` reduces the whole job to one sentence:
+
+> Every screen must answer three questions without being asked: where am I, what can I do here, what happens if I do it.
+
+Its four rules, in priority order:
+
+1. **Name it in the user's words, not the system's.** "Remove 3 files", not "Confirm". `billing_addr` is "Billing address".
+2. **Show, don't make them recall.** Anything needed to act is on screen at the moment of acting — not on the previous screen, in a tooltip, or in the docs.
+3. **One screen, one job.** If you cannot name it in four words, it is two screens stacked.
+4. **Never let the user guess what happened.** Every action has a visible result; every wait has visible status.
+
+Backed by a usability floor (§7) and six tests that catch "confusing" in under a minute (§6): the two-second test, squint, grayscale, delete, the stranger test where you say only "do X" and count their questions, and the wrong-path test that presses the primary button with the form half-filled.
+
+Rule of thumb: **if you had to explain it, it is not done.** The explanation belongs in the design, not in an onboarding modal.
+
+### 5. Hard bans
 
 Section 8 of `SKILL.md` lists what reads as machine-assembled unless the committed world explicitly earns it. The ones most often violated:
 
@@ -187,7 +208,7 @@ Section 8 of `SKILL.md` lists what reads as machine-assembled unless the committ
 - A system display face (Impact, Arial Black, the platform UI font) as the brand voice on a marketing page
 - Light/dark chosen by category instead of by use scene — who, where, under what ambient light
 
-### 5. Verification protocol
+### 6. Verification protocol
 
 Claiming a UI looks good without a screenshot is not allowed. Section 11 requires a real browser at 1440 / 1024 / 768 / 390, all checks in one pass, every FAIL fixed in one batch, three rounds maximum, then an honest report of what was verified and what wasn't.
 
