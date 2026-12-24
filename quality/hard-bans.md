@@ -32,7 +32,9 @@ Never ship these unless the user's explicit brief demands it:
 - Emoji as icons, mixed icon families, mixed UI languages, invented testimonials or metrics, fake product screenshots, placeholder data presented as real.
 - Accessibility failures: missing labels, invisible focus, keyboard traps, color-only meaning, targets below minimum, no text alternative for media, zoom or narrow-width clipping.
 
-## Graphics and prompts
+## Graphics, photography, and painting
 
 - Stretched or distorted type; unreadable contrast for the viewing distance; overfilled posters with no focal point.
 - Keyword-soup prompts; contradictory style or lighting tags; empty hype words; named-artist imitation as a shortcut; garbled generated text treated as finished copy; cultural or trademark carelessness.
+- Photography: plastic over-smoothed skin; crushed shadows or blown highlights on the key subject; distorted anatomy from careless wide lenses or extreme liquify; accidental crooked horizons; heavy filter clichés; inconsistent color temperature across a set; staged scenes passed off as documentary truth; delivering redundant unedited frames as a final set.
+- Painting and drawing: muddy or merged values; over-blended lifeless surfaces; uniform detail and edge sharpness everywhere; inconsistent light direction or perspective; anatomy invented without construction; texture noise piled on to fake richness; presenting master studies or traced copies as original work.

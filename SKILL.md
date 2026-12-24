@@ -1,11 +1,11 @@
 ---
 name: takeones-ui
-description: A self-contained, multi-directory design field guide for interfaces, posters, editorial layout, art direction, motion, and image-generation prompts. Use for designing, redesigning, styling, or reviewing any visual or interactive deliverable. Read core/ for method, extrapolation, and hierarchy, then load the relevant capability directories: foundations/ for layout, whitespace, typography, color and contrast, visual systems, and imagery; interaction/ for targets, states, motion, accessibility, UX and copy, and destructive confirmations; media/ for posters, editorial, illustration and prompts, and platform adaptation; quality/ for hard bans and verification. Teaches principles, judgment, and generalization rather than templates.
+description: A self-contained, multi-directory design field guide for interfaces, posters, editorial, photography, painting, motion, and image prompts. Use for designing, styling, planning, or reviewing any visual deliverable. Read core/ for method, extrapolation, and hierarchy, then load the relevant directories: foundations/ for layout, whitespace, typography, color and contrast, visual systems, and imagery; interaction/ for targets, states, motion, accessibility, UX, copy, and destructive confirmations; posters/ for poster composition, editorial and art typography, and print output; photography/ for shoot direction, posing, lighting, color, post-production, and genres; painting/ for drawing, color, materials, composition, process, and style; media/ for illustration, image prompts, and platforms; quality/ for hard bans and verification. Teaches principles, judgment, and extrapolation rather than templates.
 ---
 
 # Takeone's Design Guide
 
-A field guide to judgement, not a catalogue of templates. It spans interfaces, graphic design, editorial work, motion, and image direction, and is organized into capability directories. Each directory holds the sections and rules for one domain; load the ones the task needs.
+A field guide to judgement, not a catalogue of templates. It spans interfaces, posters, editorial work, photography, painting, motion, and image direction, and is organized into capability directories. Each directory holds the sections and rules for one domain; load the ones the task needs.
 
 ## Standing rules
 
@@ -17,7 +17,7 @@ A field guide to judgement, not a catalogue of templates. It spans interfaces, g
 - **Contrast and type carry hierarchy.** Keep one accent, build value structure first, meet the contrast floor, and keep typography disciplined: at most two families, three weights, four visible sizes.
 - **Motion and interaction serve a job.** Every state exists; targets are generous; motion orients, confirms, explains, or expresses — otherwise remove it.
 - **Accessibility is the floor.** Semantic controls, keyboard path, visible focus, contrast, reduced motion, and zoom resilience are never optional.
-- **Verify, don't assume.** Inspect rendered output, contrast, keyboard flow, and final formats before calling anything done.
+- **Verify, don't assume.** Inspect rendered output, contrast, keyboard flow, print proofs, photographic frames, and final formats before calling anything done.
 
 ## Directory map
 
@@ -37,8 +37,20 @@ A field guide to judgement, not a catalogue of templates. It spans interfaces, g
 | | `accessibility.md` | Semantics, keyboard, forms, live feedback, zoom, media alternatives |
 | | `ux-and-copy.md` | Labels, errors, empty states, copy, content resilience, honesty |
 | | `destructive-actions.md` | Undo, confirmations, escalation, "don't ask again" |
-| `media/` | `posters-and-editorial.md` | Poster composition, art typography, editorial rhythm, print production |
-| | `illustration-and-prompts.md` | Art direction, prompt architecture, image composition, illustration systems |
+| `posters/` | `concept-and-composition.md` | Poster concept, distance hierarchy, focal composition, series system |
+| | `typography-and-art-direction.md` | Headline type as form, image language, color, material, brand fit |
+| | `print-and-output.md` | Bleed, trim, resolution, color management, proofing, screen ratios |
+| | `editorial-and-art-typography.md` | Grids, spreads, covers, sequence rhythm, editorial typographic craft |
+| `photography/` | `direction-and-planning.md` | Shoot purpose, visual concept, styling, location, shot list, consent, deliverables |
+| | `composition-and-posing.md` | Framing, lenses, light-friendly angles, posture, gesture, expression, groups |
+| | `lighting-and-color.md` | Natural and artificial light, exposure intent, white balance, grading |
+| | `post-production.md` | Selection, non-destructive workflow, retouching ethics, delivery, photo books |
+| | `genres-and-visual-stories.md` | Portrait, fashion, commercial, documentary, landscape, cross-genre stories |
+| `painting/` | `drawing-foundations.md` | Observation, line, proportion, perspective, value structure, edge, studies |
+| | `color-and-materials.md` | Color relationships, temperature, mediums, brushwork, digital painting |
+| | `composition-and-process.md` | Format, shape design, focal hierarchy, block-in, critique, stopping |
+| | `genre-style-and-series.md` | Visual voice, genre priorities, series planning, capture and presentation |
+| `media/` | `illustration-and-prompts.md` | Art direction, prompt architecture, image composition, illustration systems |
 | | `platforms.md` | Web, desktop, mobile, print, motion formats, cross-medium tokens |
 | `quality/` | `hard-bans.md` | Prohibited patterns across all domains |
 | | `verification.md` | Definition of done and pre-delivery checks |
@@ -47,8 +59,10 @@ A field guide to judgement, not a catalogue of templates. It spans interfaces, g
 
 - **Any task:** read `core/method.md`, `core/extrapolation.md`, and `core/hierarchy.md` first.
 - **Web, desktop, or mobile UI:** add `foundations/layout.md`, `foundations/whitespace.md`, `foundations/typography.md`, `foundations/color-and-contrast.md`, `foundations/visual-system.md`, `foundations/surfaces-and-imagery.md`, and the `interaction/` files that match the surface. Always include `interaction/accessibility.md` and `interaction/destructive-actions.md` when deletion or irreversible actions exist.
-- **Poster, cover, editorial, or brand graphics:** add `foundations/layout.md`, `foundations/whitespace.md`, `foundations/typography.md`, `foundations/color-and-contrast.md`, `foundations/visual-system.md`, and `media/posters-and-editorial.md`; load `media/platforms.md` for print specs.
-- **Illustration, art series, or image prompts:** add `foundations/layout.md`, `foundations/color-and-contrast.md`, `foundations/visual-system.md`, `media/illustration-and-prompts.md`, and `media/platforms.md`.
+- **Poster, cover, editorial, or brand graphics:** add `foundations/layout.md`, `foundations/whitespace.md`, `foundations/typography.md`, `foundations/color-and-contrast.md`, `foundations/visual-system.md`, and all files in `posters/`; load `media/platforms.md` for output specs.
+- **Photo shoot or portrait series (写真):** add `photography/` all files, plus `foundations/color-and-contrast.md`, `foundations/layout.md`, `posters/editorial-and-art-typography.md` for albums, and `media/platforms.md` for delivery.
+- **Painting, drawing, or illustration artwork:** add `painting/` all files, plus `foundations/color-and-contrast.md`, `foundations/layout.md`, and `media/illustration-and-prompts.md` when generating or directing imagery.
+- **Image generation or illustration prompts:** add `foundations/layout.md`, `foundations/color-and-contrast.md`, `foundations/visual-system.md`, `media/illustration-and-prompts.md`, `media/platforms.md`, and the relevant files in `posters/`, `photography/`, or `painting/` for medium-specific craft.
 - **Motion, video, or micro-interaction work:** add `interaction/motion.md`, `interaction/interaction.md`, `interaction/accessibility.md`, and `media/platforms.md`.
 - **Audit or review:** read the relevant capability files plus `quality/hard-bans.md` and `quality/verification.md`.
 
